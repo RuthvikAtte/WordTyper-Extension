@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "WordTyper Extension",
+  "version": "1.0",
+  "description": "Types text into inputs or Google Docs with a human typing effect.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

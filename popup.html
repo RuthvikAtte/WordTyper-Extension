@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WordTyper</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 12px; width: 320px; }
+      textarea { width: 100%; height: 120px; font-size: 14px; padding: 8px; box-sizing: border-box; }
+      .controls { margin-top: 8px; display:flex; gap:8px; }
+      button { flex:1; padding: 8px; font-size: 14px; }
+      .settings { margin-top: 10px; font-size: 13px; }
+      .settings label { display:block; margin-bottom:6px; }
+      .small { width:70px; }
+    </style>
+  </head>
+  <body>
+    <h3>WordTyper</h3>
+    <textarea id="text" placeholder="Type text to auto-type...">Hello from WordTyper! Type into any input or Google Docs.</textarea>
+
+    <div class="controls">
+      <button id="start">Start Typing</button>
+      <button id="stop">Stop Typing</button>
+    </div>
+
+    <div class="settings">
+      <label>Typing speed range (ms)
+        <input id="minSpeed" class="small" type="number" min="1" value="40"> —
+        <input id="maxSpeed" class="small" type="number" min="1" value="180">
+      </label>
+      <label>Error rate (%)
+        <input id="errorRate" class="small" type="number" min="0" max="100" value="3">
+      </label>
+      <small>Random pause between words: 100ms–600ms. Debug logs are printed in the page console.</small>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+  </html>
